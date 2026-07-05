@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Kamu, Sayang ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#ff8fb1;
+      --bg2:#ffc7d9;
+      --bg3:#ffdfea;
+      --glass: rgba(255,255,255,0.18);
+      --glass-strong: rgba(255,255,255,0.28);
+      --white: #fff;
+      --dark: #7a2342;
+      --dark2:#5d1731;
+      --shadow: 0 15px 40px rgba(122, 35, 66, .25);
+      --radius: 28px;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body{
+      min-height:100vh;
+      font-family:'Poppins', sans-serif;
+      color:var(--white);
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.35), transparent 25%),
+        radial-gradient(circle at bottom right, rgba(255,255,255,0.25), transparent 30%),
+        linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    .bg-blur{
+      position:fixed;
+      inset:0;
+      overflow:hidden;
+      z-index:0;
+      pointer-events:none;
+    }
+
+    .orb{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(20px);
+      opacity:.45;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+
+    .orb.one{
+      width:280px;height:280px;
+      background:#ff5e95;
+      top:-60px; left:-60px;
+    }
+
+    .orb.two{
+      width:220px;height:220px;
+      background:#ffffff;
+      right:-50px; top:90px;
+      animation-delay:2s;
+    }
+
+    .orb.three{
+      width:300px;height:300px;
+      background:#ff9fbe;
+      bottom:-100px; left:15%;
+      animation-delay:4s;
+    }
+
+    @keyframes floatOrb{
+      from{transform:translateY(0) translateX(0) scale(1);}
+      to{transform:translateY(30px) translateX(20px) scale(1.08);}
+    }
+
+    .hearts{
+      position:fixed;
+      inset:0;
+      overflow:hidden;
+      z-index:0;
+      pointer-events:none;
+    }
+
+    .heart{
+      position:absolute;
+      bottom:-30px;
+      color:rgba(255,255,255,0.8);
+      animation: rise linear forwards;
+      text-shadow:0 0 12px rgba(255,255,255,.25);
+      user-select:none;
+    }
+
+    @keyframes rise{
+      0%{transform:translateY(0) scale(.8) rotate(0deg);opacity:0;}
+      10%{opacity:1;}
+      100%{transform:translateY(-115vh) translateX(30px) scale(1.4) rotate(18deg);opacity:0;}
+    }
+
+    .wrap{
+      position:relative;
+      z-index:2;
+      width:min(1100px, 92%);
+      margin:40px auto;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:24px;
+    }
+
+    .card{
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,.28);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    .hero{
+      padding:32px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 16px;
+      border-radius:999px;
+      background:rgba(255,255,255,.18);
+      border:1px solid rgba(255,255,255,.24);
+      font-size:.92rem;
+      margin-bottom:18px;
+    }
+
+    .title-script{
+      font-family:'Great Vibes', cursive;
+      font-size:3.2rem;
+      line-height:1;
+      margin-bottom:8px;
+      text-shadow:0 8px 20px rgba(0,0,0,.12);
+    }
+
+    .title{
+      font-size:2.15rem;
+      line-height:1.25;
+      font-weight:700;
+      margin-bottom:14px;
+      max-width:700px;
+    }
+
+    .subtitle{
+      color:#fff9fb;
+      opacity:.95;
+      line-height:1.8;
+      font-size:1rem;
+      max-width:760px;
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:24px;
+    }
+
+    .btn{
+      border:none;
+      outline:none;
+      cursor:pointer;
+      padding:14px 20px;
+      border-radius:16px;
+      font-weight:600;
+      font-size:.98rem;
+      transition:.25s ease;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px) scale(1.02);
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg, #ff4f81, #ff7aa2);
+      color:#fff;
+      box-shadow:0 12px 24px rgba(255,79,129,.35);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.92);
+      color:var(--dark);
+      box-shadow:0 12px 24px rgba(255,255,255,.2);
+    }
+
+    .btn-soft{
+      background:rgba(255,255,255,.18);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.2);
+    }
+
+    .message-card{
+      margin-top:22px;
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:24px;
+      padding:24px;
+      min-height:220px;
+      position:relative;
+    }
+
+    .message-label{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.16);
+      font-size:.85rem;
+      margin-bottom:14px;
+    }
+
+    .message-text{
+      font-size:1.08rem;
+      line-height:1.95;
+      min-height:110px;
+      white-space:pre-line;
+    }
+
+    .question{
+      margin-top:18px;
+      padding:16px;
+      border-radius:18px;
+      background:rgba(255,255,255,.12);
+      font-size:1rem;
+      line-height:1.7;
+      border:1px dashed rgba(255,255,255,.22);
+    }
+
+    .reply{
+      margin-top:18px;
+      display:none;
+      animation:fadeUp .45s ease;
+    }
+
+    .reply textarea{
+      width:100%;
+      min-height:120px;
+      border:none;
+      outline:none;
+      border-radius:18px;
+      padding:16px;
+      font-size:1rem;
+      font-family:inherit;
+      resize:vertical;
+      color:#4a2031;
+      background:rgba(255,255,255,.95);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.3);
+    }
+
+    .reply .reply-actions{
+      margin-top:12px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .side{
+      display:flex;
+      flex-direction:column;
+      gap:24px;
+    }
+
+    .mini-card{
+      padding:24px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .mini-title{
+      font-size:1.1rem;
+      font-weight:700;
+      margin-bottom:14px;
+    }
+
+    .countdown{
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:12px;
+      margin-top:8px;
+    }
+
+    .time-box{
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:20px;
+      padding:16px 10px;
+      text-align:center;
+    }
+
+    .time-box h3{
+      font-size:1.8rem;
+      line-height:1;
+      margin-bottom:8px;
+    }
+
+    .time-box p{
+      font-size:.86rem;
+      opacity:.95;
+    }
+
+    .love-list{
+      display:grid;
+      gap:12px;
+      margin-top:12px;
+    }
+
+    .love-item{
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:18px;
+      padding:14px 16px;
+      line-height:1.65;
+      font-size:.96rem;
+    }
+
+    .music-row{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .pill{
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.18);
+      font-size:.92rem;
+    }
+
+    .footer-note{
+      margin-top:18px;
+      text-align:center;
+      font-size:.95rem;
+      opacity:.95;
+    }
+
+    .sparkle{
+      position:absolute;
+      right:20px;
+      top:18px;
+      font-size:1.3rem;
+      opacity:.9;
+      animation: twinkle 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle{
+      from{transform:scale(1) rotate(0deg); opacity:.6;}
+      to{transform:scale(1.15) rotate(10deg); opacity:1;}
+    }
+
+    @keyframes fadeUp{
+      from{opacity:0; transform:translateY(14px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+
+    /* Modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(83, 20, 42, .45);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:20;
+      padding:20px;
+    }
+
+    .modal.show{
+      display:flex;
+      animation:fadeUp .35s ease;
+    }
+
+    .modal-box{
+      width:min(760px, 100%);
+      background:rgba(255,255,255,.22);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border:1px solid rgba(255,255,255,.26);
+      border-radius:28px;
+      padding:28px;
+      color:#fff;
+      box-shadow:0 20px 50px rgba(0,0,0,.18);
+      position:relative;
+    }
+
+    .close{
+      position:absolute;
+      top:14px;
+      right:14px;
+      border:none;
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      cursor:pointer;
+      font-size:1.1rem;
+      background:rgba(255,255,255,.18);
+      color:#fff;
+    }
+
+    .letter-title{
+      font-family:'Great Vibes', cursive;
+      font-size:2.4rem;
+      margin-bottom:12px;
+    }
+
+    .letter-body{
+      line-height:1.95;
+      font-size:1.02rem;
+      white-space:pre-line;
+      margin-top:10px;
+    }
+
+    .signature{
+      margin-top:20px;
+      font-family:'Great Vibes', cursive;
+      font-size:2rem;
+      text-align:right;
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:24px;
+      transform:translateX(-50%) translateY(20px);
+      background:#fff;
+      color:#8c2a4d;
+      padding:14px 18px;
+      border-radius:14px;
+      box-shadow:0 15px 30px rgba(0,0,0,.15);
+      opacity:0;
+      pointer-events:none;
+      transition:.35s ease;
+      z-index:30;
+      max-width:90%;
+      text-align:center;
+      font-weight:600;
+    }
+
+    .toast.show{
+      opacity:1;
+      transform:translateX(-50%) translateY(0);
+    }
+
+    .typing-cursor{
+      display:inline-block;
+      width:2px;
+      height:1.1em;
+      background:#fff;
+      margin-left:4px;
+      animation: blink .7s infinite;
+      vertical-align:middle;
+    }
+
+    @keyframes blink{
+      50%{opacity:0;}
+    }
+
+    @media (max-width: 980px){
+      .wrap{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width: 640px){
+      .wrap{
+        width:min(94%, 94%);
+        margin:18px auto 28px;
+      }
+
+      .hero, .mini-card{
+        padding:20px;
+      }
+
+      .title-script{
+        font-size:2.5rem;
+      }
+
+      .title{
+        font-size:1.65rem;
+      }
+
+      .countdown{
+        grid-template-columns:repeat(2, 1fr);
+      }
+
+      .btn{
+        width:100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-blur">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <main class="wrap">
+    <!-- Kiri -->
+    <section class="card hero">
+      <div class="badge">💌 Website spesial untuk pasangan tersayang</div>
+      <div class="title-script">For My Favorite Person</div>
+      <h1 class="title">Aku cuma ingin kamu tahu… di antara banyak hal indah di dunia, kamu tetap jadi salah satu yang paling aku syukuri. ❤️</h1>
+      <p class="subtitle">
+        Halaman ini aku buat khusus buat kamu. Bukan cuma untuk bilang “aku sayang kamu”, tapi juga buat ngingetin kalau di tengah sibuk, capek, atau beratnya hari, ada seseorang yang tetap mikirin kamu dan selalu pengen tahu kabar kamu.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="showLove()">💖 Tampilkan Ungkapan Cinta</button>
+        <button class="btn btn-secondary" onclick="showCare()">🌷 Tanya Kabar</button>
+        <button class="btn btn-soft" onclick="openLetter()">💌 Buka Surat Cinta</button>
+        <button class="btn btn-soft" id="musicBtn" onclick="toggleMusic()">🎵 Putar Musik</button>
+      </div>
+
+      <div class="message-card">
+        <span class="message-label" id="messageLabel">Pesan untuk kamu</span>
+        <div class="message-text" id="messageText"></div>
+        <div class="question" id="questionBox">
+          Aku pengen tahu satu hal sederhana: hari kamu hari ini gimana? 😊
+        </div>
+
+        <div class="reply" id="replyBox">
+          <textarea id="replyText" placeholder="Tulis kabar atau balasan manis kamu di sini..."></textarea>
+          <div class="reply-actions">
+            <button class="btn btn-primary" onclick="sendReply()">Kirim Balasan 💌</button>
+            <button class="btn btn-soft" onclick="fillSweetReply()">✨ Isi contoh balasan manis</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        Dibuat dengan penuh sayang, khusus untuk seseorang yang spesial di hati 💕
+      </div>
+    </section>
+
+    <!-- Kanan -->
+    <aside class="side">
+      <section class="card mini-card">
+        <div class="sparkle">✨</div>
+        <h2 class="mini-title">⏳ Hitung Mundur Momen Spesial</h2>
+        <p style="line-height:1.75; opacity:.95;">
+          Ganti tanggal di JavaScript kalau kamu mau dipakai untuk countdown anniversary, ulang tahun pasangan, atau hari jadian.
+        </p>
+        <div class="countdown" id="countdown">
+          <div class="time-box"><h3 id="days">0</h3><p>Hari</p></div>
+          <div class="time-box"><h3 id="hours">0</h3><p>Jam</p></div>
+          <div class="time-box"><h3 id="minutes">0</h3><p>Menit</p></div>
+          <div class="time-box"><h3 id="seconds">0</h3><p>Detik</p></div>
+        </div>
+      </section>
+
+      <section class="card mini-card">
+        <div class="sparkle">💗</div>
+        <h2 class="mini-title">Alasan Kenapa Kamu Berharga</h2>
+        <div class="love-list" id="reasonList">
+          <div class="love-item">Karena kehadiran kamu bikin hari biasa terasa lebih hangat.</div>
+          <div class="love-item">Karena kamu selalu punya cara sederhana untuk bikin aku tenang.</div>
+          <div class="love-item">Karena senyum kamu sering jadi penyelamat di hari yang berat.</div>
+        </div>
+      </section>
+
+      <section class="card mini-card">
+        <div class="sparkle">🎶</div>
+        <h2 class="mini-title">Mode Romantis</h2>
+        <p style="line-height:1.75; opacity:.95;">
+          Kamu bisa tambahkan lagu favorit kalian sendiri. Tombol musik di halaman ini akan memutar lagu yang kamu pasang.
+        </p>
+        <div class="music-row">
+          <div class="pill">💞 Aesthetic</div>
+          <div class="pill">🌙 Lembut</div>
+          <div class="pill">✨ Romantis</div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Modal Surat -->
+  <div class="modal" id="letterModal">
+    <div class="modal-box">
+      <button class="close" onclick="closeLetter()">✕</button>
+      <div class="letter-title">Surat kecil untuk kamu ❤️</div>
+      <div class="letter-body" id="letterBody"></div>
+      <div class="signature">— dari seseorang yang sayang kamu</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Audio romantis (ganti src dengan file lagu kamu sendiri) -->
+  <audio id="bgMusic" loop>
+    <!-- Ganti file ini dengan lagu milikmu -->
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    Browser kamu tidak mendukung audio.
+  </audio>
+
+  <script>
+    // =========================
+    // DATA PESAN
+    // =========================
+    const loveMessages = [
+      `Aku mungkin nggak selalu pandai menunjukkan rasa dengan cara yang sempurna, tapi ada satu hal yang nggak pernah berubah: aku selalu bersyukur punya kamu.
+Kamu itu seperti rumah—tempat yang bikin hati tenang, tempat yang selalu ingin aku tuju setelah hari yang panjang.`,
+
+      `Di antara banyak hal yang datang dan pergi, ada satu hal yang ingin aku jaga baik-baik: kamu.
+Bukan cuma karena aku sayang, tapi karena kehadiran kamu benar-benar berarti. Kamu bikin dunia terasa lebih lembut, lebih hangat, dan lebih indah dari biasanya.`,
+
+      `Kalau suatu hari kamu ragu apakah kamu dicintai dengan tulus, ingat satu hal ini:
+ada aku, yang diam-diam selalu menyebut nama kamu dalam doa, yang senang saat kamu tertawa, dan yang tetap ingin tahu kabar kamu bahkan di hari paling sibuk sekalipun.`
+    ];
+
+    const careMessages = [
+      `Hai sayang, aku cuma mau mampir sebentar buat nanya kabar.
+Hari ini kamu gimana? Capek ya? Udah makan belum? Kalau ada hal yang bikin pikiran kamu berat, cerita ke aku ya. Aku mungkin nggak selalu punya jawaban terbaik, tapi aku selalu punya hati dan waktu buat dengerin kamu.`,
+
+      `Aku pengen pastiin satu hal: kamu baik-baik aja, kan?
+Kalau hari ini terasa berat, nggak apa-apa. Nggak harus selalu kuat setiap waktu. Istirahat dulu juga boleh. Yang penting, jangan simpan semuanya sendirian ya. Aku di sini.`,
+
+      `Sayang, semoga harimu berjalan pelan-pelan dengan baik.
+Kalau ternyata hari ini melelahkan, semoga kamu ingat kalau ada seseorang yang tetap peduli sama kamu, yang pengen kamu makan teratur, istirahat cukup, dan nggak memendam semuanya sendiri.`
+    ];
+
+    const careQuestions = [
+      "Kalau boleh jujur, hari kamu hari ini lebih banyak capeknya atau bahagianya? 😊",
+      "Aku pengen denger kabar kamu… hari ini hati kamu lagi baik-baik aja nggak? 💕",
+      "Kalau ada yang bikin kamu kepikiran, mau cerita ke aku? Aku siap dengerin. 🤍",
+      "Hari ini kamu udah makan, minum, dan istirahat cukup belum, sayang? 🌷"
+    ];
+
+    const loveReasons = [
+      "Karena cara kamu hadir selalu terasa tulus dan menenangkan.",
+      "Karena hal-hal kecil dari kamu selalu berhasil bikin aku senyum.",
+      "Karena bahkan di hari biasa, kamu tetap terasa istimewa.",
+      "Karena kamu bukan cuma orang yang aku sayang, tapi juga orang yang aku hargai.",
+      "Karena ngobrol sama kamu sering bikin beban terasa lebih ringan.",
+      "Karena kamu punya tempat yang nggak tergantikan di hati aku."
+    ];
+
+    const letterText = `Untuk kamu yang sedang membaca ini,
+
+Aku nggak tahu apakah kata-kata bisa cukup untuk menjelaskan betapa berharganya kamu buat aku. Tapi kalau ada satu hal yang ingin aku pastikan kamu tahu, itu adalah: kamu dicintai.
+
+Bukan cuma saat kamu sedang ceria, tapi juga saat kamu lelah.
+Bukan cuma saat semuanya berjalan baik, tapi juga saat hari terasa berat.
+Bukan cuma karena hal-hal besar yang kamu lakukan, tapi juga karena kamu adalah kamu.
+
+Terima kasih sudah bertahan sejauh ini.
+Terima kasih sudah hadir.
+Terima kasih sudah jadi seseorang yang begitu berarti.
+
+Kalau hari ini kamu capek, istirahat ya.
+Kalau hari ini kamu sedih, semoga kamu tahu kamu nggak sendiri.
+Dan kalau hari ini kamu bahagia, aku ikut senang karena itu.
+
+Aku sayang kamu. Selalu. ❤️`;
+
+    // =========================
+    // ELEMENT
+    // =========================
+    const messageText = document.getElementById('messageText');
+    const questionBox = document.getElementById('questionBox');
+    const replyBox = document.getElementById('replyBox');
+    const replyText = document.getElementById('replyText');
+    const messageLabel = document.getElementById('messageLabel');
+    const letterModal = document.getElementById('letterModal');
+    const letterBody = document.getElementById('letterBody');
+    const toast = document.getElementById('toast');
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+
+    // =========================
+    // TYPING EFFECT
+    // =========================
+    let typingTimer = null;
+
+    function typeText(element, text, speed = 22) {
+      clearInterval(typingTimer);
+      element.innerHTML = "";
+      let i = 0;
+
+      const cursor = document.createElement("span");
+      cursor.className = "typing-cursor";
+
+      typingTimer = setInterval(() => {
+        element.textContent = text.slice(0, i);
+        i++;
+        if (i > text.length) {
+          clearInterval(typingTimer);
+          element.appendChild(cursor);
+          setTimeout(() => cursor.remove(), 700);
+        }
+      }, speed);
+    }
+
+    // =========================
+    // TOAST
+    // =========================
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2600);
+    }
+
+    // =========================
+    // TAMPILKAN PESAN
+    // =========================
+    function randomItem(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function showLove() {
+      messageLabel.textContent = "Ungkapan cinta untuk kamu 💖";
+      typeText(messageText, randomItem(loveMessages));
+      questionBox.textContent = "Satu hal yang ingin aku titipkan ke kamu: tolong jaga diri baik-baik ya, karena kamu berharga banget buat aku. ❤️";
+      replyBox.style.display = "block";
+    }
+
+    function showCare() {
+      messageLabel.textContent = "Aku lagi nanyain kabar kamu 🌷";
+      typeText(messageText, randomItem(careMessages));
+      questionBox.textContent = randomItem(careQuestions);
+      replyBox.style.display = "block";
+    }
+
+    function fillSweetReply() {
+      replyText.value = "Makasih ya sayang, aku senang banget kamu perhatian. Hari ini aku baik, cuma sedikit capek. Tapi baca ini bikin hati aku hangat ❤️";
+      replyText.focus();
+    }
+
+    function sendReply() {
+      const value = replyText.value.trim();
+      if (!value) {
+        showToast("Tulis dulu balasannya ya 💌");
+        return;
+      }
+      showToast("Balasan kamu berhasil dikirim ke hati yang tepat 💖");
+      replyText.value = "";
+    }
+
+    // =========================
+    // SURAT CINTA MODAL
+    // =========================
+    function openLetter() {
+      letterModal.classList.add('show');
+      typeText(letterBody, letterText, 16);
+    }
+
+    function closeLetter() {
+      letterModal.classList.remove('show');
+    }
+
+    letterModal.addEventListener('click', (e) => {
+      if (e.target === letterModal) closeLetter();
+    });
+
+    // =========================
+    // HEART ANIMATION
+    // =========================
+    const heartWrap = document.getElementById('hearts');
+    const heartIcons = ['❤','💖','💕','💗','💘','💞'];
+
+    function spawnHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (14 + Math.random() * 20) + 'px';
+      heart.style.animationDuration = (5 + Math.random() * 4) + 's';
+      heart.style.opacity = 0.7 + Math.random() * 0.3;
+      heartWrap.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 9500);
+    }
+
+    setInterval(spawnHeart, 550);
+
+    // =========================
+    // COUNTDOWN MOMEN SPESIAL
+    // GANTI tanggal ini sesuai kebutuhan
+    // Format: Tahun, Bulan-1, Tanggal, Jam, Menit, Detik
+    // =========================
+    const specialDate = new Date(2026, 11, 25, 0, 0, 0); // 25 Desember 2026
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = specialDate.getTime() - now;
+
+      const daysEl = document.getElementById('days');
+      const hoursEl = document.getElementById('hours');
+      const minutesEl = document.getElementById('minutes');
+      const secondsEl = document.getElementById('seconds');
+
+      if (distance <= 0) {
+        daysEl.textContent = '0';
+        hoursEl.textContent = '0';
+        minutesEl.textContent = '0';
+        secondsEl.textContent = '0';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((distance / (1000 * 60)) % 60);
+      const seconds = Math.floor((distance / 1000) % 60);
+
+      daysEl.textContent = days;
+      hoursEl.textContent = hours;
+      minutesEl.textContent = minutes;
+      secondsEl.textContent = seconds;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // =========================
+    // ISI ALASAN CINTA RANDOM
+    // =========================
+    function renderReasons() {
+      const box = document.getElementById('reasonList');
+      const shuffled = [...loveReasons].sort(() => 0.5 - Math.random()).slice(0, 3);
+      box.innerHTML = shuffled.map(item => `
+        <div class="love-item">${item}</div>
+      `).join('');
+    }
+    renderReasons();
+
+    // =========================
+    // MUSIK
+    // =========================
+    let musicPlaying = false;
+
+    function toggleMusic() {
+      if (!musicPlaying) {
+        bgMusic.play()
+          .then(() => {
+            musicPlaying = true;
+            musicBtn.textContent = "⏸️ Pause Musik";
+            showToast("Musik romantis diputar 🎵");
+          })
+          .catch(() => {
+            showToast("Browser menahan autoplay. Coba klik tombol musik sekali lagi ya 🎵");
+          });
+      } else {
+        bgMusic.pause();
+        musicPlaying = false;
+        musicBtn.textContent = "🎵 Putar Musik";
+        showToast("Musik dijeda dulu 🤍");
+      }
+    }
+
+    // =========================
+    // PESAN AWAL
+    // =========================
+    const openingMessage = `Hai sayang…
+Kalau kamu lagi baca halaman ini, berarti ada satu hal yang pengen aku sampaikan:
+aku sayang kamu, aku peduli sama kamu, dan aku selalu berharap hari kamu berjalan baik.
+Kalau pun hari ini berat, semoga halaman kecil ini bisa jadi pelukan hangat versi digital buat kamu. ❤️`;
+
+    window.addEventListener('load', () => {
+      typeText(messageText, openingMessage, 20);
+      questionBox.textContent = "Sekarang gantian aku tanya: kamu hari ini gimana, sayang? 😊";
+      replyBox.style.display = "block";
+    });
+  </script>
+</body>
+</html>
